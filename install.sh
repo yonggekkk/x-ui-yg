@@ -669,7 +669,6 @@ cronxui(){
 uncronxui
 crontab -l 2>/dev/null > /tmp/crontab.tmp
 echo "* * * * * /usr/local/x-ui/goxui.sh" >> /tmp/crontab.tmp
-echo "0 2 * * * systemctl restart x-ui" >> /tmp/crontab.tmp
 crontab /tmp/crontab.tmp >/dev/null 2>&1
 rm /tmp/crontab.tmp
 }
@@ -677,11 +676,11 @@ rm /tmp/crontab.tmp
 uncronxui(){
 crontab -l 2>/dev/null > /tmp/crontab.tmp
 sed -i '/goxui.sh/d' /tmp/crontab.tmp
-sed -i '/systemctl restart x-ui/d' /tmp/crontab.tmp
 sed -i '/xuiargoport.log/d' /tmp/crontab.tmp
 sed -i '/xuiargopid.log/d' /tmp/crontab.tmp
 sed -i '/xuiargoympid/d' /tmp/crontab.tmp
 sed -i '/xuiwpphid.log/d' /tmp/crontab.tmp
+sed -i '/webxui/d' /tmp/crontab.tmp
 crontab /tmp/crontab.tmp >/dev/null 2>&1
 rm /tmp/crontab.tmp
 }
